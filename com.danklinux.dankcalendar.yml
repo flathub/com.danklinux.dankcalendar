@@ -18,9 +18,9 @@ cleanup:
   - /lib/cmake
   - /lib/pkgconfig
   - /lib/libSPIRV-Tools*
+  - /lib/dcal/libdux-qt-runtime.so
+  - /lib/dcal/pkgconfig
   - /bin/spirv-*
-  - /share/applications/org.quickshell.desktop
-  - /share/icons/hicolor/scalable/apps/org.quickshell.svg
 
 build-options:
   env:
@@ -58,16 +58,15 @@ modules:
         commit: ad9184e76a66b1001c29db9b0a3e87f646c64de0
         dest: external/spirv-headers
 
-  - name: quickshell
+  # dcal looks for the runtime in ../lib/dcal next to /app/bin/dcal
+  - name: dux-qt-runtime
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/app
+      - -DCMAKE_INSTALL_LIBDIR=lib/dcal
       - -DDISTRIBUTOR=Dux Calendar Flatpak
-      - -DUSE_JEMALLOC=OFF
-      - -DCRASH_HANDLER=OFF
-      - -DBUILD_TESTING=OFF
       - -DSOCKETS=ON
       - -DWAYLAND=ON
       - -DWAYLAND_WLR_LAYERSHELL=OFF
@@ -87,11 +86,12 @@ modules:
       - -DSERVICE_NOTIFICATIONS=OFF
       - -DBLUETOOTH=OFF
       - -DNETWORK=OFF
+      - -DCRASH_HANDLER=OFF
+      - -DDUX_QT_BASE_COMPAT=OFF
     sources:
       - type: git
-        url: https://github.com/quickshell-mirror/quickshell.git
-        tag: v0.3.1
-        commit: 1a4716cde794a59928d9d9fc15f2afc7a95de360
+        url: https://github.com/duxlabs-dev/dux-qt-runtime.git
+        commit: 1e4dee0527af4718b30093e6d2d5c5992ed857b3
         disable-submodules: true
 
   - name: dankcalendar
@@ -100,7 +100,7 @@ modules:
       - make -C core sync-shell
       - >-
         PATH=$PWD/go/bin:$PATH go build -C core -mod=vendor -tags withshell
-        -ldflags=-s\ -w\ -X\ main.Version=2.1.1\ -X\ main.Commit=47bbc924
+        -ldflags=-s\ -w\ -X\ main.Version=2.2.0\ -X\ main.Commit=81a8b69f
         -o dcal ./cmd/dcal
       - install -Dm755 core/dcal /app/bin/dcal
       - >-
@@ -126,7 +126,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/duxlabs-dev/dux-calendar.git
-        commit: 47bbc92492b3a1cd677906c4439e4b3d172b7b86
+        commit: 81a8b69fdb2d8e6fc50cbc9d95c30e45d821439d
       - go.mod.yml
       - type: archive
         url: https://go.dev/dl/go1.27.3.linux-amd64.tar.gz
