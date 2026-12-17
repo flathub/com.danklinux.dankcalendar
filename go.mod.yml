@@ -28,10 +28,10 @@
   type: archive
   url: https://proxy.golang.org/github.com/danielgtaylor/huma/v2/@v/v2.39.1.zip
 - dest: core/vendor/github.com/duxlabs-dev/dux-go
-  sha256: e034b77eaf9c77d722a4e0252b3f64f11b3f63db1141c512c4572ff807291692
+  sha256: 330aa1451dd300fc4e4a990d2bb2e12c6b1bf1f51f78070285427f5ed7b8fef8
   strip-components: 3
   type: archive
-  url: https://proxy.golang.org/github.com/duxlabs-dev/dux-go/@v/v1.6.3-0.20261020163124-e2ca52bdf500.zip
+  url: https://proxy.golang.org/github.com/duxlabs-dev/dux-go/@v/v1.6.3-0.20261216154352-fb41940152d7.zip
 - dest: core/vendor/github.com/dvsekhvalnov/jose2go
   sha256: d764038ce89006280edfb249349fedbfa4c55567d5449cadfe7f1cde1c70006b
   strip-components: 3
@@ -212,6 +212,11 @@
   strip-components: 3
   type: archive
   url: https://proxy.golang.org/github.com/dustin/go-humanize/@v/v1.1.0.zip
+- dest: core/vendor/github.com/ebitengine/purego
+  sha256: 794b433246c662b29a0b48f2f07b1814bfe15ca61744de88f05d18d7795f77c2
+  strip-components: 3
+  type: archive
+  url: https://proxy.golang.org/github.com/ebitengine/purego/@v/v0.11.3.zip
 - dest: core/vendor/github.com/felixge/httpsnoop
   sha256: e3405a361843f8e69f64e41b523512925cd50fd5ea108b7912534922c31b00e7
   strip-components: 3
